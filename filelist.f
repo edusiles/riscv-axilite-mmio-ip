@@ -29,4 +29,6 @@ rtl/regfile_X.v
 rtl/regfile_f.v
 rtl/instruction_memory.v
 rtl/data_memory_FPU.v
+rtl/mmio_axi_bridge.sv
+rtl/axi_lite_slave.sv
 rtl/topo_RV32IF_FPU.v
