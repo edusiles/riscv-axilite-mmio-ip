@@ -31,9 +31,26 @@ module tb_top;
 
   assign dut_if_inst.ifid_instr_probe = u_dut.ifid_instr;
 
+  // Conexão das sondas AXI-Lite da Bridge MMIO
+  assign dut_if_inst.stall_mem   = u_dut.stall_mem;
+  assign dut_if_inst.axi_awaddr  = u_dut.axi_awaddr;
+  assign dut_if_inst.axi_awvalid = u_dut.axi_awvalid;
+  assign dut_if_inst.axi_awready = u_dut.axi_awready;
+  assign dut_if_inst.axi_wdata   = u_dut.axi_wdata;
+  assign dut_if_inst.axi_wvalid  = u_dut.axi_wvalid;
+  assign dut_if_inst.axi_wready  = u_dut.axi_wready;
+  assign dut_if_inst.axi_bresp   = u_dut.axi_bresp;
+  assign dut_if_inst.axi_bvalid  = u_dut.axi_bvalid;
+  assign dut_if_inst.axi_bready  = u_dut.axi_bready;
+  assign dut_if_inst.axi_araddr  = u_dut.axi_araddr;
+  assign dut_if_inst.axi_arvalid = u_dut.axi_arvalid;
+  assign dut_if_inst.axi_arready = u_dut.axi_arready;
+  assign dut_if_inst.axi_rdata   = u_dut.axi_s_rdata;
+  assign dut_if_inst.axi_rvalid  = u_dut.axi_rvalid;
+  assign dut_if_inst.axi_rready  = u_dut.axi_rready;
+
   initial begin
     @(negedge dut_if_inst.rst);
-
     u_dut.RF_F.registers[1] = 32'h40000000;
     u_dut.RF_F.registers[2] = 32'h40400000;
   end

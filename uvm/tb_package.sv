@@ -20,6 +20,7 @@ package tb_package;
 
   // Agent / Env / Test
   `include "dut_agent.sv"
+  `include "axi_mmio_scoreboard.sv"
   `include "dut_env.sv"
   `include "dut_test.sv"
 endpackage
