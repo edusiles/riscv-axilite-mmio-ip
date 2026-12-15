@@ -1,6 +1,6 @@
-xcelium.d/
+./xcelium.d/
 waves.shm/
-cov_work/
+./cov_work/
 *.log
 *.history
 *.vcd
