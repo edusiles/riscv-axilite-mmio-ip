@@ -1,0 +1,12 @@
+xcelium.d/
+waves.shm/
+cov_work/
+*.log
+*.history
+*.vcd
+*.dsn
+*.trn
+*.db
+fv/
+.st_launch*
+*.tstamp
