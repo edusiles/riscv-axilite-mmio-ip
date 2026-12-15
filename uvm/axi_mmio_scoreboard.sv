@@ -16,8 +16,31 @@ class axi_mmio_scoreboard extends uvm_component;
   bit        w_captured  = 0;
   bit        ar_captured = 0;
 
+  // Cobertura Funcional do Protocolo AXI4-Lite e Mapa de Memória MMIO
+  covergroup axi_cg with function sample(bit is_write, bit [31:0] addr, bit [1:0] resp);
+    cp_op: coverpoint is_write {
+      bins write = {1'b1};
+      bins read  = {1'b0};
+    }
+    cp_addr: coverpoint addr[3:0] {
+      bins reg0_data  = {4'h0};
+      bins reg2_ctrl  = {4'h8};
+      bins reg3_timer = {4'hC};
+    }
+    cp_resp: coverpoint resp {
+      bins okay = {2'b00};
+    }
+    cross_op_addr: cross cp_op, cp_addr {
+      // Timer (0x0C) é registrador somente-leitura
+      ignore_bins write_timer = binsof(cp_op.write) && binsof(cp_addr.reg3_timer);
+      // Controle do Timer (0x08) é exercitado em escrita neste cenário
+      ignore_bins read_ctrl   = binsof(cp_op.read)  && binsof(cp_addr.reg2_ctrl);
+    }
+  endgroup
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
+    axi_cg = new();
   endfunction
 
   function void build_phase(uvm_phase phase);
@@ -54,6 +77,7 @@ class axi_mmio_scoreboard extends uvm_component;
           if (aw_captured && w_captured) begin
             ref_regs[last_awaddr] = last_wdata;
             write_tx_count++;
+            axi_cg.sample(1'b1, last_awaddr, vif.axi_bresp);
             `uvm_info("AXI_WRITE",
               $sformatf("Write OK -> Addr=0x%08h  Data=0x%08h  BRESP=%0b",
                         last_awaddr, last_wdata, vif.axi_bresp), UVM_LOW)
@@ -75,8 +99,8 @@ class axi_mmio_scoreboard extends uvm_component;
         // 5. Confirma dado de leitura (R) e compara com o esperado
         if (vif.axi_rvalid && vif.axi_rready && ar_captured) begin
           read_tx_count++;
+          axi_cg.sample(1'b0, last_araddr, 2'b00);
           if (last_araddr == 32'h8000_000C) begin
-            // Registrador 0x0C é o Timer hardware (auto-incrementa quando CTRL[0]==1)
             `uvm_info("AXI_READ_TIMER",
               $sformatf("Read Timer (0x%08h) -> Valor lido=0x%08h",
                         last_araddr, vif.axi_rdata), UVM_LOW)
@@ -110,6 +134,9 @@ class axi_mmio_scoreboard extends uvm_component;
     `uvm_info("AXI_SUMMARY",
       $sformatf("Transacoes Write=%0d | Transacoes Read=%0d | Erros AXI=%0d",
                 write_tx_count, read_tx_count, axi_errors), UVM_LOW)
+    `uvm_info("AXI_COV",
+      $sformatf("Cobertura Funcional AXI-Lite (cp_op, cp_addr, cp_resp, cross): %.2f%%",
+                axi_cg.get_inst_coverage()), UVM_LOW)
 
     if (write_tx_count > 0 && read_tx_count > 0 && axi_errors == 0)
       `uvm_info("AXI_SUMMARY", "RESULTADO AXI-LITE: PASS (100% CONFORME PROTOCOLO)", UVM_LOW)

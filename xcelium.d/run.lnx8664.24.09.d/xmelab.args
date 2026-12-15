@@ -1,0 +1,29 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++UVM_NO_RELNOTES
++incdir+./uvm
++incdir+./rtl
+-loadpli
+/apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/additions/sv/lib/64bit/libuvmpli.so:uvm_pli_boot
+-COVERAGE
+all
+-ACCESS
++rwc
+-NOWARN
+DLCPTH
++UVM_TESTNAME=axi_mmio_test
+-no_analogsolver
+-MESSAGES
+-dms_perf
+-XLMODE
+./xcelium.d/run.lnx8664.24.09.d
+-RUNMODE
+-CDSLIB
+./xcelium.d/run.lnx8664.24.09.d/cds.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.24.09.d/hdl.var
+-WORK
+worklib
+-HASXLMODE

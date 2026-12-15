@@ -67,6 +67,11 @@ class axi_mmio_test extends dut_test;
     super.new(name, parent);
   endfunction
 
+  function void build_phase(uvm_phase phase);
+    uvm_config_db#(bit)::set(this, "env", "enable_legacy_sb", 0);
+    super.build_phase(phase);
+  endfunction
+
   task run_phase(uvm_phase phase);
     virtual dut_if vif;
     phase.raise_objection(this);
@@ -75,7 +80,7 @@ class axi_mmio_test extends dut_test;
 
     seq = dut_sequence::type_id::create("seq");
 
-        // Programa RISC-V usando apenas addi, add, sw e lw (100% nativos na ALU)
+    // Programa RISC-V usando apenas addi, add, sw e lw (100% nativos na ALU)
     // Gera 0x8000_0000 em x1: addi x1, x0, -2048 (0xFFFFF800) + 20x (add x1, x1, x1)
     seq.program_q = '{
       32'h80000093, // addi x1, x0, -2048  -> x1 = 0xFFFF_F800 (-2^11)
