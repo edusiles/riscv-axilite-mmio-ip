@@ -1,5 +1,5 @@
 ./xcelium.d/
-waves.shm/
+./waves.shm/
 ./cov_work/
 *.log
 *.history
@@ -10,3 +10,4 @@ waves.shm/
 fv/
 .st_launch*
 *.tstamp
+synth/case*/outputs/design.db
