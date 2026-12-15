@@ -6,6 +6,7 @@
 module EX_MEM_CTRL (
     input  wire       clk,
     input  wire       rst,
+    input  wire       stall,
 
     // Entradas vindas do estágio EX
     input  wire       RegWrite_e,
@@ -17,6 +18,7 @@ module EX_MEM_CTRL (
     // Resultados do EX
     input  wire [31:0] alu_result_e,
     input  wire [31:0] fpu_result_e,
+    input  wire [31:0] store_data_e,
 
     // Sinais da extensão F
     input  wire       FRegWrite_e,
@@ -32,6 +34,7 @@ module EX_MEM_CTRL (
 
     output reg [31:0] alu_result_EXMEM,
     output reg [31:0] fpu_result_EXMEM,
+    output reg [31:0] store_data_m,
 
     // Saídas registradas da extensão F
     output reg        FRegWrite_m,
@@ -52,13 +55,14 @@ module EX_MEM_CTRL (
 
             alu_result_EXMEM  <= 32'b0;
             fpu_result_EXMEM  <= 32'b0;
+            store_data_m      <= 32'b0;
 
             FRegWrite_m       <= 1'b0;
             WriteResultToF_m  <= 1'b0;
             XResultFromFPU_m  <= 1'b0;
-            ex_result_m <= 32'b0;
+            ex_result_m       <= 32'b0;
         end
-        else begin
+        else if (!stall) begin
             RegWrite_m        <= RegWrite_e;
             ResultSrc_m       <= ResultSrc_e;
             MemWrite_m        <= MemWrite_e;
@@ -67,11 +71,12 @@ module EX_MEM_CTRL (
 
             alu_result_EXMEM  <= alu_result_e;
             fpu_result_EXMEM  <= fpu_result_e;
+            store_data_m      <= store_data_e;
 
             FRegWrite_m       <= FRegWrite_e;
             WriteResultToF_m  <= WriteResultToF_e;
             XResultFromFPU_m  <= XResultFromFPU_e;
-            ex_result_m <= ex_result_e;
+            ex_result_m       <= ex_result_e;
         end
     end
 

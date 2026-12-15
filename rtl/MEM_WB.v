@@ -1,6 +1,7 @@
 module MEM_WB (
     input  wire        clk,
     input  wire        rst,
+    input  wire        stall,
 
     input  wire [31:0] read_data_in,
     input  wire [31:0] alu_result_in,
@@ -28,18 +29,14 @@ always @(posedge clk or posedge rst) begin
         rd_out <= 0;
         RegWrite_out <= 0;
         ResultSrc_out <= 0;
-
-        // reset
         XResultFromFPU_out <= 0;
     end
-    else begin
+    else if (!stall) begin
         read_data_out <= read_data_in;
         alu_result_out <= alu_result_in;
         rd_out <= rd_in;
         RegWrite_out <= RegWrite_in;
         ResultSrc_out <= ResultSrc_in;
-
-        // pipeline 
         XResultFromFPU_out <= XResultFromFPU_in;
     end
 end

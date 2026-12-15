@@ -20,16 +20,18 @@ module topo_RV32IF_FPU (
     wire [31:0] instr_if;
 
     // =====================================================
-    // hazard control
+    // hazard & MMIO stall control
     // =====================================================
+    wire stall_mem;
     wire stall_f;
     wire stall_d;
     wire flush_e;
     wire flush_d;
-	assign stall_f = 1'b0;
-	assign stall_d = 1'b0;
-	assign flush_e = 1'b0;
-	assign flush_d = 1'b0;
+
+    assign stall_f = stall_mem;
+    assign stall_d = stall_mem;
+    assign flush_e = 1'b0;
+    assign flush_d = 1'b0;
 
     // =====================================================
     // PC
@@ -67,7 +69,7 @@ module topo_RV32IF_FPU (
         .clk(clk),
         .rst(rst),
         .stall(stall_d),
-        .flush(flush_d),
+        .flush(flush_d & ~stall_mem),
 
         .pc_in(pc),
         .instr_in(instr_if),
@@ -123,7 +125,7 @@ module topo_RV32IF_FPU (
     regfile_X RF_X (
         .clk(clk),
         .rst(rst),
-        .we3(RegWrite_w),
+        .we3(RegWrite_w & ~stall_mem),
         .ra1(rs1_d),
         .ra2(rs2_d),
         .wa3(rd_w),
@@ -135,7 +137,7 @@ module topo_RV32IF_FPU (
     regfile_f RF_F (
         .clk(clk),
         .rst(rst),
-        .we(FRegWrite_w),
+        .we(FRegWrite_w & ~stall_mem),
         .ra1(rs1_d),
         .ra2(rs2_d),
         .wa(rd_w),
@@ -233,25 +235,12 @@ module topo_RV32IF_FPU (
     wire [2:0] FPUControl_e;
 
     // =====================================================
-    // hazard detection
-    // =====================================================
-    //hazard_detection_unit HAZARD (
-        //.ResultSrc_e(ResultSrc_e),
-        //.rd_e(rd_e),
-        //.rs1_d(rs1_d),
-        //.rs2_d(rs2_d),
-
-        //.stall_f(stall_f),
-        //.stall_d(stall_d),
-        //.flush_e(flush_e)
-    //);
-
-    // =====================================================
     // ID/EX
     // =====================================================
     ID_EX_FX ID_EX_REG (
         .clk(clk),
         .rst(rst),
+        .stall(stall_mem),
         .flush(flush_e),
 
         .pc_in(ifid_pc),
@@ -362,7 +351,7 @@ module topo_RV32IF_FPU (
         .fpu_operand_a(fpu_operand_a),
         .fpu_operand_b(fpu_operand_b)
     );
-    
+
     // =====================================================
     // EX
     // =====================================================
@@ -448,10 +437,12 @@ module topo_RV32IF_FPU (
     wire XResultFromFPU_m;
 
     wire [31:0] ex_result_m;
+    wire [31:0] store_data_m;
 
     EX_MEM_CTRL EX_MEM_CTRL_REG (
         .clk(clk),
         .rst(rst),
+        .stall(stall_mem),
 
         .RegWrite_e(RegWrite_e),
         .ResultSrc_e(ResultSrc_e),
@@ -475,29 +466,107 @@ module topo_RV32IF_FPU (
 
         .alu_result_e(alu_result_e),
         .fpu_result_e(fpu_result_e),
+        .store_data_e(store_data_e),
 
         .alu_result_EXMEM(alu_result_EXMEM),
         .fpu_result_EXMEM(fpu_result_EXMEM),
+        .store_data_m(store_data_m),
 
         .ex_result_e(ex_result_e),
         .ex_result_m(ex_result_m)
     );
 
     // =====================================================
-    // MEM
+    // MEM + MMIO AXI-Lite Bridge & Slave IP
     // =====================================================
+    wire        is_mmio    = ex_result_m[31];
+    wire [31:0] dmem_rdata;
+    wire [31:0] axi_rdata;
     wire [31:0] ReadData_m;
 
     data_memory_FPU DMEM (
         .clk(clk),
-        .we(MemWrite_m),
+        .we(MemWrite_m & ~is_mmio & ~stall_mem),
         .memop(MemOp_m),
         .a(ex_result_m),
         .wd(store_data_e),
-        .rd(ReadData_m)
+        .rd(dmem_rdata)
     );
 
-        assign dado = ReadData_m;
+    // Fios dos 5 canais AXI-Lite
+    wire [31:0] axi_awaddr, axi_wdata, axi_araddr, axi_s_rdata;
+    wire [3:0]  axi_wstrb;
+    wire [1:0]  axi_bresp, axi_rresp;
+    wire        axi_awvalid, axi_awready;
+    wire        axi_wvalid, axi_wready;
+    wire        axi_bvalid, axi_bready;
+    wire        axi_arvalid, axi_arready;
+    wire        axi_rvalid, axi_rready;
+
+    mmio_axi_bridge MMIO_BRIDGE (
+        .clk           (clk),
+        .rst_n         (~rst),
+
+        .mem_addr      (ex_result_m),
+        .mem_wdata     (store_data_m),
+        .mem_read      (ResultSrc_m),
+        .mem_write     (MemWrite_m),
+        .mem_rdata     (axi_rdata),
+        .stall_mem     (stall_mem),
+
+        .m_axi_awaddr  (axi_awaddr),
+        .m_axi_awvalid (axi_awvalid),
+        .m_axi_awready (axi_awready),
+
+        .m_axi_wdata   (axi_wdata),
+        .m_axi_wstrb   (axi_wstrb),
+        .m_axi_wvalid  (axi_wvalid),
+        .m_axi_wready  (axi_wready),
+
+        .m_axi_bresp   (axi_bresp),
+        .m_axi_bvalid  (axi_bvalid),
+        .m_axi_bready  (axi_bready),
+
+        .m_axi_araddr  (axi_araddr),
+        .m_axi_arvalid (axi_arvalid),
+        .m_axi_arready (axi_arready),
+
+        .m_axi_rdata   (axi_s_rdata),
+        .m_axi_rresp   (axi_rresp),
+        .m_axi_rvalid  (axi_rvalid),
+        .m_axi_rready  (axi_rready)
+    );
+
+    axi_lite_slave AXI_PERIPHERAL (
+        .clk           (clk),
+        .rst_n         (~rst),
+
+        .s_axi_awaddr  (axi_awaddr),
+        .s_axi_awvalid (axi_awvalid),
+        .s_axi_awready (axi_awready),
+
+        .s_axi_wdata   (axi_wdata),
+        .s_axi_wstrb   (axi_wstrb),
+        .s_axi_wvalid  (axi_wvalid),
+        .s_axi_wready  (axi_wready),
+
+        .s_axi_bresp   (axi_bresp),
+        .s_axi_bvalid  (axi_bvalid),
+        .s_axi_bready  (axi_bready),
+
+        .s_axi_araddr  (axi_araddr),
+        .s_axi_arvalid (axi_arvalid),
+        .s_axi_arready (axi_arready),
+
+        .s_axi_rdata   (axi_s_rdata),
+        .s_axi_rresp   (axi_rresp),
+        .s_axi_rvalid  (axi_rvalid),
+        .s_axi_rready  (axi_rready)
+    );
+
+    assign ReadData_m = is_mmio ? axi_rdata : dmem_rdata;
+    assign dado       = ReadData_m;
+
     // =====================================================
     // MEM/WB
     // =====================================================
@@ -506,6 +575,7 @@ module topo_RV32IF_FPU (
     MEM_WB MEM_WB_REG (
         .clk(clk),
         .rst(rst),
+        .stall(stall_mem),
 
         .read_data_in(ReadData_m),
         .alu_result_in(ex_result_m),
@@ -533,7 +603,7 @@ module topo_RV32IF_FPU (
             FRegWrite_w_r <= 1'b0;
             WriteResultToF_w_r <= 1'b0;
         end
-        else begin
+        else if (!stall_mem) begin
             FRegWrite_w_r <= FRegWrite_m;
             WriteResultToF_w_r <= WriteResultToF_m;
         end

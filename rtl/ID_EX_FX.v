@@ -34,6 +34,7 @@ leva tudo isso para o Execute
 module ID_EX_FX (
     input wire clk,
     input wire rst,
+    input wire stall,
     input wire flush,
 
     // dados
@@ -133,53 +134,55 @@ always @(posedge clk or posedge rst) begin
         XResultFromFPU_out <= 0;
         FPUControl_out <= 0;
     end
-    else if (flush) begin
-        RegWrite_out <= 0;
-        ResultSrc_out <= 0;
-        MemWrite_out <= 0;
-        ALUSrc_out <= 0;
-        Branch_out <= 0;
-        ALUControl_out <= 0;
-        MemOp_out <= 0;
+    else if (!stall) begin
+        if (flush) begin
+            RegWrite_out <= 0;
+            ResultSrc_out <= 0;
+            MemWrite_out <= 0;
+            ALUSrc_out <= 0;
+            Branch_out <= 0;
+            ALUControl_out <= 0;
+            MemOp_out <= 0;
 
-        UseFPU_out <= 0;
-        FRegWrite_out <= 0;
-        ReadDataFromF_out <= 0;
-        WriteResultToF_out <= 0;
-        StoreDataFromF_out <= 0;
-        XResultFromFPU_out <= 0;
-        FPUControl_out <= 0;
-    end
-    else begin
-        pc_out <= pc_in;
-        rs1_data_out <= rs1_data_in;
-        rs2_data_out <= rs2_data_in;
-        frs1_data_out <= frs1_data_in;
-        frs2_data_out <= frs2_data_in;
-        imm_out <= imm_in;
+            UseFPU_out <= 0;
+            FRegWrite_out <= 0;
+            ReadDataFromF_out <= 0;
+            WriteResultToF_out <= 0;
+            StoreDataFromF_out <= 0;
+            XResultFromFPU_out <= 0;
+            FPUControl_out <= 0;
+        end
+        else begin
+            pc_out <= pc_in;
+            rs1_data_out <= rs1_data_in;
+            rs2_data_out <= rs2_data_in;
+            frs1_data_out <= frs1_data_in;
+            frs2_data_out <= frs2_data_in;
+            imm_out <= imm_in;
 
-        rs1_out <= rs1_in;
-        rs2_out <= rs2_in;
-        rd_out <= rd_in;
+            rs1_out <= rs1_in;
+            rs2_out <= rs2_in;
+            rd_out <= rd_in;
 
-        funct3_out <= funct3_in;
-        funct7_out <= funct7_in;
+            funct3_out <= funct3_in;
+            funct7_out <= funct7_in;
 
-        RegWrite_out <= RegWrite_in;
-        ResultSrc_out <= ResultSrc_in;
-        MemWrite_out <= MemWrite_in;
-        ALUSrc_out <= ALUSrc_in;
-        Branch_out <= Branch_in;
-        ALUControl_out <= ALUControl_in;
-        MemOp_out <= MemOp_in;
+            RegWrite_out <= RegWrite_in;
+            ResultSrc_out <= ResultSrc_in;
+            MemWrite_out <= MemWrite_in;
+            ALUSrc_out <= ALUSrc_in;
+            Branch_out <= Branch_in;
+            ALUControl_out <= ALUControl_in;
+            MemOp_out <= MemOp_in;
 
-        UseFPU_out <= UseFPU_in;
-        FRegWrite_out <= FRegWrite_in;
-        ReadDataFromF_out <= ReadDataFromF_in;
-        WriteResultToF_out <= WriteResultToF_in;
-        StoreDataFromF_out <= StoreDataFromF_in;
-        XResultFromFPU_out <= XResultFromFPU_in;
-        FPUControl_out <= FPUControl_in;
+            UseFPU_out <= UseFPU_in;
+            FRegWrite_out <= FRegWrite_in;
+            ReadDataFromF_out <= ReadDataFromF_in;
+            WriteResultToF_out <= WriteResultToF_in;
+            StoreDataFromF_out <= StoreDataFromF_in;
+            XResultFromFPU_out <= XResultFromFPU_in;
+            FPUControl_out <= FPUControl_in;
+        end
     end
 end
 
