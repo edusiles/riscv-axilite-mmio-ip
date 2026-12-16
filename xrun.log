@@ -1,0 +1,483 @@
+xrun(64): 24.09-s001: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s001: Started on Dec 15, 2026 at 16:04:16 -03
+xrun
+	-uvmhome /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2
+	-uvm
+	-coverage all
+	-sv
+	-64bit
+	-access +rwc
+	-clean
+	-nowarn DLCPTH
+	-f filelist.f
+		+incdir+./uvm
+		+incdir+./rtl
+		uvm/dut_if.sv
+		uvm/tb_package.sv
+		uvm/tb_top.sv
+		rtl/adder.v
+		rtl/adder_FPU.v
+		rtl/alu.v
+		rtl/alu_decoder.v
+		rtl/multiply.v
+		rtl/fp2int.v
+		rtl/int2fp.v
+		rtl/FPU.v
+		rtl/main_decoder.v
+		rtl/control_unit_fl.v
+		rtl/extend.v
+		rtl/forwarding_mux_X.v
+		rtl/forwarding_mux_F.v
+		rtl/forwarding_control_RV32IF.v
+		rtl/forwarding_topo_RV32IF.v
+		rtl/pc.v
+		rtl/IF_ID.v
+		rtl/ID_EX_FX.v
+		rtl/EX_MEM_CTRL.v
+		rtl/MEM_WB.v
+		rtl/regfile_X.v
+		rtl/regfile_f.v
+		rtl/instruction_memory.v
+		rtl/data_memory_FPU.v
+		rtl/mmio_axi_bridge.sv
+		rtl/axi_lite_slave.sv
+		rtl/topo_RV32IF_FPU.v
+	+UVM_TESTNAME=axi_mmio_test
+	+UVM_NO_RELNOTES
+
+   User defined plus("+") options:
+	+UVM_NO_RELNOTES
+
+xrun: *N,CLEAN: Removing existing directory ./xcelium.d.
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2
+file: uvm/dut_if.sv
+	interface worklib.dut_if:sv
+		errors: 0, warnings: 0
+file: uvm/tb_package.sv
+package tb_package;
+                 |
+xmvlog: *W,TSNSPK (uvm/tb_package.sv,1|17): `timescale is not specified for the package.  The default timescale of 1ns/1ns will be assumed for this package.
+	package worklib.tb_package:sv
+		errors: 0, warnings: 1
+file: uvm/tb_top.sv
+	module worklib.tb_top:sv
+		errors: 0, warnings: 0
+file: rtl/adder.v
+	module worklib.adder:v
+		errors: 0, warnings: 0
+file: rtl/adder_FPU.v
+	module worklib.adder_FPU:v
+		errors: 0, warnings: 0
+file: rtl/alu.v
+	module worklib.alu:v
+		errors: 0, warnings: 0
+file: rtl/alu_decoder.v
+	module worklib.alu_decoder:v
+		errors: 0, warnings: 0
+file: rtl/multiply.v
+	module worklib.multiply:v
+		errors: 0, warnings: 0
+file: rtl/fp2int.v
+	module worklib.fp2int:v
+		errors: 0, warnings: 0
+file: rtl/int2fp.v
+	module worklib.int2fp:v
+		errors: 0, warnings: 0
+file: rtl/FPU.v
+	module worklib.FPU:v
+		errors: 0, warnings: 0
+file: rtl/main_decoder.v
+	module worklib.main_decoder:v
+		errors: 0, warnings: 0
+file: rtl/control_unit_fl.v
+	module worklib.control_unit_fl:v
+		errors: 0, warnings: 0
+file: rtl/extend.v
+	module worklib.extend:v
+		errors: 0, warnings: 0
+file: rtl/forwarding_mux_X.v
+	module worklib.forwarding_mux_X:v
+		errors: 0, warnings: 0
+file: rtl/forwarding_mux_F.v
+	module worklib.forwarding_mux_F:v
+		errors: 0, warnings: 0
+file: rtl/forwarding_control_RV32IF.v
+	module worklib.forwarding_control_RV32IF:v
+		errors: 0, warnings: 0
+file: rtl/forwarding_topo_RV32IF.v
+	module worklib.forwarding_topo_RV32IF:v
+		errors: 0, warnings: 0
+file: rtl/pc.v
+	module worklib.pc:v
+		errors: 0, warnings: 0
+file: rtl/IF_ID.v
+	module worklib.IF_ID:v
+		errors: 0, warnings: 0
+file: rtl/ID_EX_FX.v
+	module worklib.ID_EX_FX:v
+		errors: 0, warnings: 0
+file: rtl/EX_MEM_CTRL.v
+	module worklib.EX_MEM_CTRL:v
+		errors: 0, warnings: 0
+file: rtl/MEM_WB.v
+	module worklib.MEM_WB:v
+		errors: 0, warnings: 0
+file: rtl/regfile_X.v
+	module worklib.regfile_X:v
+		errors: 0, warnings: 0
+file: rtl/regfile_f.v
+	module worklib.regfile_f:v
+		errors: 0, warnings: 0
+file: rtl/instruction_memory.v
+	module worklib.instruction_memory:v
+		errors: 0, warnings: 0
+file: rtl/data_memory_FPU.v
+	module worklib.data_memory_FPU:v
+		errors: 0, warnings: 0
+file: rtl/mmio_axi_bridge.sv
+	module worklib.mmio_axi_bridge:sv
+		errors: 0, warnings: 0
+file: rtl/axi_lite_slave.sv
+	module worklib.axi_lite_slave:sv
+		errors: 0, warnings: 0
+file: rtl/topo_RV32IF_FPU.v
+	module worklib.topo_RV32IF_FPU:v
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory ./rtl given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		tb_package
+		$unit_0x32d8d8ed
+		tb_top
+
+	Extracting FSMs for coverage:
+		worklib.pc
+		worklib.adder
+		worklib.instruction_memory
+		worklib.IF_ID
+		worklib.regfile_X
+		worklib.regfile_f
+		worklib.main_decoder
+		worklib.alu_decoder
+		worklib.control_unit_fl
+		worklib.extend
+		worklib.ID_EX_FX
+		worklib.forwarding_control_RV32IF
+		worklib.forwarding_mux_X
+		worklib.forwarding_mux_F
+		worklib.forwarding_topo_RV32IF
+		worklib.alu
+		worklib.adder_FPU
+		worklib.multiply
+		worklib.fp2int
+		worklib.int2fp
+		worklib.FPU
+		worklib.EX_MEM_CTRL
+		worklib.data_memory_FPU
+		worklib.mmio_axi_bridge
+			FSM extracted for state register state
+		worklib.axi_lite_slave
+		worklib.MEM_WB
+		worklib.topo_RV32IF_FPU
+		worklib.tb_top
+	Total FSMs extracted = 1
+	Building instance overlay tables: ..................
+xmelab: *W,COVFDP: FSM description matching across instance of a module for "COVFDM" warning has been moved from elaboration to simulation dumping. To restore old matching behavior, use "set_backward_compat -COVFDM_during_elab". Also, it is recommended to use set_parameterized_module_coverage CCF command to avoid coverage loss due to FSM description difference across instances of a module.
+xmelab: *W,COVFHT: FSM hold transitions (transitions to the current state) are not extracted for any FSM in default mode.
+.. Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.MEM_WB:v <0x75234551>
+			streams:   3, words:  4387
+		worklib.axi_lite_slave:sv <0x61484689>
+			streams:  18, words: 14610
+		worklib.mmio_axi_bridge:sv <0x31739510>
+			streams:   8, words: 14080
+		worklib.data_memory_FPU:v <0x4f054a80>
+			streams:  12, words: 11886
+		worklib.EX_MEM_CTRL:v <0x1f773d0f>
+			streams:   3, words:  8377
+		worklib.int2fp:v <0x3a81161d>
+			streams:   1, words: 14953
+		worklib.fp2int:v <0x177b46ba>
+			streams:   3, words:  1084
+		worklib.multiply:v <0x5e40f0d1>
+			streams:   8, words:  2997
+		worklib.adder_FPU:v <0x18da0e2f>
+			streams:   1, words: 11595
+		worklib.FPU:v <0x4949602a>
+			streams:   2, words: 14000
+		worklib.alu:v <0x7e3df559>
+			streams:   1, words:  3134
+		worklib.forwarding_mux_F:v <0x760e5a97>
+			streams:   2, words:   826
+		worklib.forwarding_mux_X:v <0x3b94c729>
+			streams:   2, words:   826
+		worklib.forwarding_control_RV32IF:v <0x07a82c04>
+			streams:   1, words:  8290
+		worklib.ID_EX_FX:v <0x0b78b7a2>
+			streams:   4, words: 22383
+		worklib.extend:v <0x13277b1c>
+			streams:   1, words:  1902
+		worklib.alu_decoder:v <0x27feff49>
+			streams:   1, words:  3868
+		worklib.main_decoder:v <0x7d9b4ad5>
+			streams:   2, words:  3810
+		worklib.control_unit_fl:v <0x1d65d85e>
+			streams:   3, words: 13959
+		worklib.IF_ID:v <0x1a277fc8>
+			streams:   4, words:  2851
+		worklib.instruction_memory:v <0x62aeb05b>
+			streams:   5, words:  1529
+		worklib.adder:v <0x5b1c903b>
+			streams:   1, words:   176
+		worklib.pc:v <0x2f767ea0>
+			streams:   2, words:   851
+		worklib.regfile_X:v <0x09221c60>
+			streams: 883, words: 1013383
+		worklib.cdns_uvm_pkg:sv <0x63291a45>
+			streams: 249, words: 394793
+		worklib.cdns_uvmapi:svp <0x44aff16e>
+			streams:  27, words: 30445
+		worklib.cdns_assert2uvm_pkg:sv <0x50f250bd>
+			streams:   3, words:  1824
+		worklib.uvm_pkg:sv <0x6f82e8b3>
+			streams: 5939, words: 9176040
+ integer shift;
+             |
+xmelab: *W,COVUTA (./rtl/adder_FPU.v,15|13): Toggle coverage is not supported for SystemVerilog integer, real array, string, dynamic array, sparse memory and reference ports. It is also not supported for VHDL multi-dimensional array and array of record. There may also be other such objects in the design.
+    reg [31:0] mem [0:DEPTH-1];
+                 |
+xmelab: *W,COVMDD (./rtl/instruction_memory.v,17|17): Toggle coverage for bit, logic, reg, wire, enum and struct multi-dimensional static arrays and vectors is not supported by default. To enable toggle coverage for enum multi-dimensional static arrays specify 'set_toggle_scoring -sv_enum enable_mda' and for other multi-dimensional static arrays, specify 'set_toggle_scoring -sv_mda [<max_bit_base2_exponent>] [-sv_mda_of_struct]' ccf command in the coverage configuration file.
+xmelab: *W,COVNOEN: By default, toggle coverage is not supported for systemverilog enumerated nets and variables. To enable toggle coverage of these objects, specify the 'set_toggle_scoring -sv_enum' command in the coverage configuration file.
+	Building instance specific data structures.
+xmelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                        Instances  Unique
+		Modules:                       29      28
+		Interfaces:                     1       1
+		Verilog packages:               5       5
+		Registers:                 17,032  12,124
+		Scalar wires:                  85       -
+		Expanded wires:                14       2
+		Vectored wires:               169       -
+		Named events:                   8      16
+		Always blocks:                 61      61
+		Initial blocks:               352     181
+		Parallel blocks:               27      28
+		Cont. assignments:            125      81
+		Pseudo assignments:            16       -
+		Assertions:                     9       9
+		Covergroup Instances:           0       2
+		Compilation units:              1       1
+		SV Class declarations:        239     354
+		SV Class specializations:     456     456
+		Process Clocks:                19       8
+	Writing initial simulation snapshot: worklib.tb_top:sv
+Loading snapshot worklib.tb_top:sv .................... Done
+SVSEED default: 1
+xcelium> source /apps/cds/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> source /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+UVM_INFO @ 0: reporter [RNTST] Running test axi_mmio_test...
+UVM_INFO ./uvm/dut_env.sv(29) @ 0: uvm_test_top.env [ENV] Scoreboard legado desabilitado (modo IP AXI-Lite MMIO)
+UVM_INFO ./uvm/dut_env.sv(34) @ 0: uvm_test_top.env [ENV] Coverage collector habilitado
+UVM_INFO ./uvm/dut_test.sv(125) @ 0: uvm_test_top [AXI_TEST] Iniciando teste de transacoes MMIO -> AXI4-Lite
+SDI/Verilog Transaction Recording Facility Version 24.09-s001
+UVM_INFO ./uvm/dut_seq.sv(15) @ 0: uvm_test_top.env.agent.sqr@@seq [dut_sequence] Carregando 34 instrucoes na memoria de programa
+UVM_INFO ./uvm/dut_driver.sv(58) @ 0: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000000  instr=0x80000093
+UVM_INFO ./uvm/dut_driver.sv(58) @ 6: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000004  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 12: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000008  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 18: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000000c  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 24: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000010  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 30: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000014  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 36: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000018  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 42: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000001c  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 48: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000020  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 54: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000024  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 60: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000028  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 66: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000002c  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 72: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000030  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 78: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000034  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 84: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000038  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 90: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000003c  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 96: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000040  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 102: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000044  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 108: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000048  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 114: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000004c  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 120: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000050  instr=0x001080b3
+UVM_INFO ./uvm/dut_driver.sv(58) @ 126: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000054  instr=0x0ab00113
+UVM_INFO ./uvm/dut_driver.sv(58) @ 132: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000058  instr=0x00100193
+UVM_INFO ./uvm/dut_driver.sv(58) @ 138: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000005c  instr=0x0020a023
+UVM_INFO ./uvm/dut_driver.sv(58) @ 144: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000060  instr=0x0030a423
+UVM_INFO ./uvm/dut_driver.sv(58) @ 150: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000064  instr=0x00202023
+UVM_INFO ./uvm/dut_driver.sv(58) @ 156: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000068  instr=0x0000a203
+UVM_INFO ./uvm/dut_driver.sv(58) @ 162: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000006c  instr=0x00c0a283
+UVM_INFO ./uvm/dut_driver.sv(58) @ 168: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000070  instr=0x00002303
+UVM_INFO ./uvm/dut_driver.sv(58) @ 174: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000074  instr=0x00000013
+UVM_INFO ./uvm/dut_driver.sv(58) @ 180: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000078  instr=0x00000013
+UVM_INFO ./uvm/dut_driver.sv(58) @ 186: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x0000007c  instr=0x00000013
+UVM_INFO ./uvm/dut_driver.sv(58) @ 192: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000080  instr=0x00000013
+UVM_INFO ./uvm/dut_driver.sv(58) @ 198: uvm_test_top.env.agent.driver [LOAD_INSTR] addr=0x00000084  instr=0x00000013
+UVM_INFO ./uvm/dut_seq.sv(26) @ 204: uvm_test_top.env.agent.sqr@@seq [dut_sequence] Carregamento do programa concluido
+UVM_INFO ./uvm/dut_seq.sv(52) @ 204: uvm_test_top.env.agent.sqr@@seq [dut_sequence] Executando o programa por 79 ciclos de clk
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 221: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x12345678
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 231: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x12345678
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 241: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 251: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 261: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 271: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 281: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 291: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 301: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 311: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 321: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 331: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 341: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 351: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 361: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 371: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 381: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 391: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 401: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 411: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 421: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 431: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 441: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 451: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 461: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x12345678
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 471: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 481: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 491: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 501: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(83) @ 505: uvm_test_top.env.axi_sb [AXI_WRITE] Write OK -> Addr=0x80000000  Data=0x000000ab  BRESP=0
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 511: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 521: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 531: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 541: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 551: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(83) @ 555: uvm_test_top.env.axi_sb [AXI_WRITE] Write OK -> Addr=0x80000008  Data=0x00000001  BRESP=0
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 561: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 571: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x12345678
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 581: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 591: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 601: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 611: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(122) @ 615: uvm_test_top.env.axi_sb [AXI_READ_OK] Read OK -> Addr=0x80000000  Data=0x000000ab (Bateu com o escrito!)
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 621: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x000000ab
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 631: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x000000ab
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 641: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x000000ab
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 651: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x000000ab
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 661: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x000000ab
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(106) @ 665: uvm_test_top.env.axi_sb [AXI_READ_TIMER] Read Timer (0x8000000c) -> Valor lido=0x00000009
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 671: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000009
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 681: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 691: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 701: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 711: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 721: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 731: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 741: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 751: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 761: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 771: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 781: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 791: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 801: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 811: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 821: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 831: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 841: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 851: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 861: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 871: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 881: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 891: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 901: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 911: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 921: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 931: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 941: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 951: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 961: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 971: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 981: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_monitor.sv(38) @ 991: uvm_test_top.env.agent.monitor [dut_monitor] Ciclo observado: Dado=0x00000000
+UVM_INFO ./uvm/dut_seq.sv(55) @ 995: uvm_test_top.env.agent.sqr@@seq [dut_sequence] Sequence finalizada
+UVM_INFO ./uvm/dut_test.sv(131) @ 995: uvm_test_top [AXI_REG_CHECK] x1 (Base)=0x80000000 | x4 (Read reg0)=0x000000ab | x5 (Timer)=0x00000009 | x6 (RAM)=0x00000000
+UVM_INFO ./uvm/dut_test.sv(136) @ 995: uvm_test_top [AXI_CPU_PASS] CPU leu 0x000000AB do escravo AXI-Lite com sucesso!
+UVM_INFO /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/sv/src/base/uvm_objection.svh(1271) @ 995: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(133) @ 995: uvm_test_top.env.axi_sb [AXI_SUMMARY] ========== RESUMO VERIFICACAO AXI-LITE MMIO ==========
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(136) @ 995: uvm_test_top.env.axi_sb [AXI_SUMMARY] Transacoes Write=2 | Transacoes Read=2 | Erros AXI=0
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(139) @ 995: uvm_test_top.env.axi_sb [AXI_COV] Cobertura Funcional AXI-Lite (cp_op, cp_addr, cp_resp, cross): 100.00%
+UVM_INFO ./uvm/axi_mmio_scoreboard.sv(142) @ 995: uvm_test_top.env.axi_sb [AXI_SUMMARY] RESULTADO AXI-LITE: PASS (100% CONFORME PROTOCOLO)
+UVM_INFO ./uvm/dut_cov.sv(66) @ 995: uvm_test_top.env.cov [dut_cov] Cobertura de opcode: 50.00%
+UVM_INFO ./uvm/dut_cov.sv(68) @ 995: uvm_test_top.env.cov [dut_cov] Cobertura de sub-operacao FPU: 0.00%
+UVM_INFO ./uvm/dut_cov.sv(70) @ 995: uvm_test_top.env.cov [dut_cov] Cobertura de Dado != 0: 100.00%
+UVM_INFO ./uvm/dut_cov.sv(72) @ 995: uvm_test_top.env.cov [dut_cov] Cobertura cruzada opcode x FPU: 0.00%
+UVM_INFO ./uvm/dut_cov.sv(74) @ 995: uvm_test_top.env.cov [dut_cov] Cobertura total da instancia: 37.50%
+UVM_INFO /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_catcher.svh(705) @ 995: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/sv/src/base/uvm_report_server.svh(851) @ 995: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  137
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[AXI_COV]     1
+[AXI_CPU_PASS]     1
+[AXI_READ_OK]     1
+[AXI_READ_TIMER]     1
+[AXI_REG_CHECK]     1
+[AXI_SUMMARY]     3
+[AXI_TEST]     1
+[AXI_WRITE]     2
+[ENV]     2
+[LOAD_INSTR]    34
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/REPORT/CATCHER]     1
+[dut_cov]     5
+[dut_monitor]    78
+[dut_sequence]     4
+
+Simulation complete via $finish(1) at time 995 NS + 67
+/apps/cds/XCELIUM2409/tools.lnx86/methodology/UVM/CDNS-1.2/sv/src/base/uvm_root.svh:543     $finish;
+xcelium> exit
+xmsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+xmsim: *W,CGPIZE: Instance coverage for covergroup instance "axi_cg" will not be dumped to database as per_instance option value is set to 0:./uvm/axi_mmio_scoreboard.sv, 20.
+xmsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.dut_cg" will be generated for covergroup instance "dut_cg" as the name of the covergroup instance is not specified explicitly: ./uvm/dut_cov.sv, 19.
+xmsim: *W,CGPIZE: Instance coverage for covergroup instance "axi_cg" will not be dumped to database as per_instance option value is set to 0:./uvm/axi_mmio_scoreboard.sv, 20.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  tb_top(tb_top)
+  scope    :  scope
+  testname :  test
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_2ff2bbef_0e3c0897.ucm (reused)
+  data               :  ./cov_work/scope/test/icc_2ff2bbef_0e3c0897.ucd
+TOOL:	xrun(64)	24.09-s001: Exiting on Dec 15, 2026 at 16:04:24 -03  (total: 00:00:08)
