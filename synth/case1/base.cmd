@@ -5,3 +5,6 @@
 # OS:   Rocky Linux release 8.10 (Green Obsidian)
 
 source genus_script.tcl
+(cd synth/case2 && genus -f genus_script.tcl -log base.log)
+(cd synth/case3 && genus -f genus_script.tcl -log base.log)
+exit

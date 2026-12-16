@@ -90,8 +90,8 @@ report_qor    > reports/report_qor.rpt
 ### Outputs
 #################################
 write_db topo_RV32IF_FPU -to_file outputs/design.db
-write_hdl outputs/topo_RV32IF_FPU_netlist.v
-write_sdc outputs/topo_RV32IF_FPU_sdc.sdc
+write_hdl > outputs/topo_RV32IF_FPU_netlist.v
+write_sdc > outputs/topo_RV32IF_FPU_sdc.sdc
 write_sdf -timescale ns -nonegchecks -recrem split -edges check_edge -setuphold split > outputs/delays.sdf
 
 exit
