@@ -1,0 +1,101 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[15:24:43.511898] Configured Lic search path (22.01-s003): 5280@200.131.128.249:27020@10.10.128.107
+
+Version: 22.17-s071_1, built Thu Sep 12 08:37:05 PDT 2024
+Options: 
+Date:    Wed Dec 16 15:24:43 2026
+Host:    LSE-prof (x86_64 w/Linux 4.18.0-553.137.1.el8_10.x86_64) (4cores*8cpus*1physical cpu*Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz 8192KB) (16022692KB)
+PID:     57509
+OS:      Rocky Linux release 8.10 (Green Obsidian)
+
+Checking out license: Genus_Synthesis
+[15:24:43.050129] Periodic Lic check successful
+[15:24:43.050139] Feature usage summary:
+[15:24:43.050139] Genus_Synthesis
+
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Finished executable startup (1 second elapsed).
+
+Loading tool scripts...
+Finished loading tool scripts (14 seconds elapsed).
+
+WARNING: This version of the tool is 825 days old.
+@genus:root: 1> read_db outputs/design.db
+Reading database file 'outputs/design.db'.
+
+  Message Summary for Library slow_vdd1v0_basicCells.lib:
+  *******************************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************************
+ 
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+==================================
+Stage : FINAL_CLEAN_UP 
+==================================
+  =================
+   Message Summary
+  =================
+---------------------------------------------------------------------------
+|  Id   |  Sev  |Count|                   Message Text                    |
+---------------------------------------------------------------------------
+|LBR-9  |Warning|    2|Library cell has no output pins defined.           |
+|       |       |     |Add the missing output pin(s)                      |
+|       |       |     | , then reload the library. Else the library cell  |
+|       |       |     | will be marked as timing model i.e. unusable.     |
+|       |       |     | Timing_model means that the cell does not have any|
+|       |       |     | defined function. If there is no output pin, Genus|
+|       |       |     | will mark library cell as unusable i.e. the       |
+|       |       |     | attribute 'usable' will be marked to 'false' on   |
+|       |       |     | the libcell. Therefore, the cell is not used for  |
+|       |       |     | mapping and it will not be picked up from the     |
+|       |       |     | library for synthesis. If you query the attribute |
+|       |       |     | 'unusable_reason' on the libcell; result will be: |
+|       |       |     | 'Library cell has no output pins.'Note: The       |
+|       |       |     | message LBR-9 is only for the logical pins and not|
+|       |       |     | for the power_ground pins. Genus will depend upon |
+|       |       |     | the output function defined in the pin group      |
+|       |       |     | (output pin)                                      |
+|       |       |     | of the cell, to use it for mapping. The pg_pin    |
+|       |       |     | will not have any function defined.               |
+|LBR-41 |Info   |    1|An output library pin lacks a function attribute.  |
+|       |       |     |If the remainder of this library cell's semantic   |
+|       |       |     | checks are successful, it will be considered as a |
+|       |       |     | timing-model                                      |
+|       |       |     | (because one of its outputs does not have a valid |
+|       |       |     | function.                                         |
+|LBR-412|Info   |    1|Created nominal operating condition.               |
+|       |       |     |The nominal operating condition is represented,    |
+|       |       |     | either by the nominal PVT values specified in the |
+|       |       |     | library source                                    |
+|       |       |     | (via nom_process,nom_voltage and nom_temperature r|
+|       |       |     | espectively)                                      |
+|       |       |     | , or by the default PVT values (1.0,1.0,1.0).     |
+|LBR-518|Info   |    1|Missing a function attribute in the output pin     |
+|       |       |     | definition.                                       |
+---------------------------------------------------------------------------
+@genus:root: 2> gui_show
+@genus:root: 3> exit
+
+Lic Summary:
+[15:27:12.219258] Cdslmd servers: voyager
+[15:27:12.219265] Feature usage summary:
+[15:27:12.219265] Genus_Synthesis
+
+Normal exit.
